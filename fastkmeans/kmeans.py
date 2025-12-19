@@ -250,20 +250,23 @@ class FastKMeans:
         if nredo != 1:
             raise ValueError("nredo must be 1, redos not currently supported")
 
-    def train(self, data: np.ndarray):
+    def train(self, data: np.ndarray | torch.Tensor):
         """
         Trains (fits) the KMeans model on the given data and sets `self.centroids`. Designed to mimic faiss's `train()` method.
 
         Parameters
         ----------
-        data : np.ndarray of shape (n_samples, d), float32
+        data : np.ndarray | torch.Tensor of shape (n_samples, d), float32
         """
         torch.manual_seed(self.seed)
         torch.cuda.manual_seed_all(self.seed)
         np.random.seed(self.seed)
 
-        # Move data to PyTorch CPU Tensor
-        data_torch = torch.from_numpy(data)
+        if isinstance(data, np.ndarray):
+            data_torch = torch.from_numpy(data)
+        else:
+            data_torch = data
+        
         data_norms_torch = (data_torch**2).sum(dim=1)
 
         device = _get_device(self.device)
