@@ -18,7 +18,12 @@ license = {text = "Apache-2.0"}
 [tool.setuptools]
 packages = ["fastkmeans"]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Subsampling data from:UserWarning"]
+
 [dependency-groups]
+test = ["pytest>=7.0"]
 cpu = ["torch>=2.4"]
 cu124 = ["torch>=2.4"]
 cu128 = ["torch>=2.7"]
